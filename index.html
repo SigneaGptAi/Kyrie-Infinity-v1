@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172a"><meta name="description" content="Arhivă digitală personală, independentă și offline.">
+<link rel="manifest" href="manifest.json"><title>KYRIE INFINITY — Emergency Backup</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e33;--line:#293653;--gold:#e5c477;--muted:#aab5ca;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2a49,var(--bg) 55%);color:var(--white);font:16px system-ui,Arial,sans-serif}
+header{padding:28px 20px 20px;text-align:center;border-bottom:1px solid var(--line)}h1{margin:0;color:var(--gold);letter-spacing:1.5px;font-size:clamp(23px,5vw,36px)}header p{color:var(--muted);margin:8px auto 0;max-width:680px}
+main{max-width:1000px;margin:auto;padding:20px;display:grid;gap:16px}.panel{background:#151e33eF;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 30px #0003}
+h2{font-size:19px;margin:0 0 12px;color:var(--gold)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.filebtn{border:1px solid #6c5a35;background:#2b2b2b;color:var(--white);padding:11px 15px;border-radius:10px;font-weight:650;cursor:pointer}
+button.primary{background:#8c6b2b;color:#fff;border-color:#c49d4c}button:hover,.filebtn:hover{filter:brightness(1.2)}
+input[type=text],textarea{width:100%;background:#0d1425;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:110px;resize:vertical}.muted{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0e172a}.tile strong{color:var(--gold);display:block;margin-bottom:5px}
+#items{display:grid;gap:9px}.entry{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1425;overflow-wrap:anywhere}.entry h3{margin:0 0 6px;font-size:16px;color:var(--gold)}.entry p{margin:0;white-space:pre-wrap;color:#dce3f0}.entry small{color:var(--muted)}
+.status{padding:10px 12px;border-radius:9px;background:#102b27;color:#a6e4c5;font-size:14px}
+footer{text-align:center;color:var(--muted);padding:8px 20px 30px;font-size:13px}
+.hidden{display:none!important}
+</style></head>
+<body>
+<header><h1>KYRIE INFINITY</h1><p>EMERGENCY BACKUP · Biblioteca personală de cunoștințe și proiecte · construită pentru păstrare și acces offline</p></header>
+<main>
+<section class="panel"><div class="status" id="status">● Arhiva este pregătită. Datele rămân pe acest dispozitiv până când le exporți.</div>
+<p class="muted">Aceasta nu este o copie a modelului ChatGPT. Este o arhivă independentă pentru conversațiile, documentele și proiectele pe care alegi să le salvezi.</p></section>
+<section class="panel"><h2>1. Adaugă informații în arhivă</h2>
+<label class="muted" for="title">Titlu</label><input id="title" type="text" placeholder="Ex.: KYRIE INFINITY — decizii și planuri">
+<label class="muted" for="body" style="display:block;margin-top:10px">Conținut</label><textarea id="body" placeholder="Scrie sau lipește aici informațiile pe care vrei să le păstrezi..."></textarea>
+<div class="row" style="margin-top:10px"><button class="primary" id="save">Salvează în arhivă</button><label class="filebtn">Importă fișiere<input id="importFiles" class="hidden" type="file" multiple accept=".txt,.md,.json,.csv"></label><label class="filebtn">Importă export ChatGPT (conversations.json)<input id="importChat" class="hidden" type="file" accept=".json"></label></div>
+<p class="muted">Poți importa documente TXT, MD, JSON și CSV. Pentru exportul ChatGPT, extrage fișierul conversations.json din arhiva exportată și selectează-l aici.</p>
+</section>
+<section class="panel"><h2>2. Caută în arhivă</h2><input id="search" type="text" placeholder="Caută titluri sau conținut..."><div id="count" class="muted" style="margin:10px 0">0 elemente salvate</div><div id="items"></div></section>
+<section class="panel"><h2>3. Copie de siguranță și restaurare</h2><div class="row"><button class="primary" id="export">Descarcă backup complet</button><label class="filebtn">Restaurează backup<input id="restore" class="hidden" type="file" accept=".json"></label><button id="clear">Șterge arhiva locală</button></div><p class="muted">Exportă periodic backup-ul și păstrează-l în cel puțin două locuri sigure: de exemplu pe computer și pe un stick USB. Restaurarea adaugă datele în arhiva existentă.</p></section>
+<section class="panel"><h2>4. Principiile proiectului</h2><div class="grid">
+<div class="tile"><strong>Independență</strong><span class="muted">Nu necesită cont ChatGPT pentru a citi arhiva.</span></div>
+<div class="tile"><strong>Offline</strong><span class="muted">După prima încărcare pe HTTPS, aplicația poate funcționa fără internet.</span></div>
+<div class="tile"><strong>Controlul datelor</strong><span class="muted">Datele sunt păstrate local în browser; exportul este responsabilitatea utilizatorului.</span></div>
+<div class="tile"><strong>Portabilitate</strong><span class="muted">Backup-ul JSON poate fi copiat și restaurat pe alt dispozitiv.</span></div>
+</div></section>
+</main><footer>KYRIE INFINITY · Emergency Backup · Versiunea 1.0 · Humanity for technology, technology for humanity.</footer>
+<script src="app.js"></script>
+</body></html>
